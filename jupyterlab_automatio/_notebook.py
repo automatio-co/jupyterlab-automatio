@@ -84,9 +84,9 @@ class SearchResults(list[SearchResult]):
 def ask(goal: str, *, max_wait: float = 600.0) -> Answer:
     """Give the agent a task in plain words and wait for its result."""
     client = _automatio()
-    started = client.start_task(goal)
-    print(f'Task started. If you stop waiting, it keeps running: task("{started.id}")')
-    return _answer(client.wait_for_task(started.id, max_wait=max_wait))
+    task_id = client.start_task(goal)
+    print(f'Task started. If you stop waiting, it keeps running: task("{task_id}")')
+    return _answer(client.wait_for_task(task_id, max_wait=max_wait))
 
 
 def task(task_id: str) -> Answer:

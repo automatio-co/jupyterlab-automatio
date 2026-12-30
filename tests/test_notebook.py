@@ -1,6 +1,7 @@
+import httpx
 import pandas
 import pytest
-from automatio import SearchResult
+from automatio import Automatio, SearchResult
 
 import jupyterlab_automatio._notebook as notebook
 from jupyterlab_automatio import Answer, PageView, SearchResults
@@ -59,3 +60,16 @@ def test_a_refused_key_is_asked_for_again(monkeypatch):
     assert notebook._automatio().key == "right"
     notebook._automatio()
     assert len(asked) == 2
+
+
+def test_a_task_goes_through_the_real_client(monkeypatch, capsys):
+    def api(request):
+        if request.method == "POST":
+            return httpx.Response(202, json={"jobId": "abc", "status": "running"})
+        return httpx.Response(200, json={"jobId": "abc", "status": "completed", "result": "**Tallinn**"})
+
+    monkeypatch.setattr(notebook, "_client", Automatio("made-up", transport=httpx.MockTransport(api)))
+    answer = notebook.ask("Capital of Estonia?")
+    assert (answer.id, answer.status, str(answer)) == ("abc", "completed", "**Tallinn**")
+    assert 'task("abc")' in capsys.readouterr().out
+    assert notebook.task("abc") == answer
