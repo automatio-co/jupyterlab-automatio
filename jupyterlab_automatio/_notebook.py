@@ -5,7 +5,7 @@ from dataclasses import dataclass
 from getpass import getpass
 from html import escape
 
-from automatio import Automatio, SearchResult
+from automatio import Automatio, AutomatioError, SearchResult
 from markdown_it import MarkdownIt
 
 KEYS_URL = "https://automatio.ai/integrations?tab=api-keys"
@@ -13,6 +13,9 @@ KEYS_URL = "https://automatio.ai/integrations?tab=api-keys"
 # The text comes from the web, and JupyterLab runs scripts in the output of a cell you ran.
 # So no HTML from the text, no script links (the library refuses them) and no pictures loaded from elsewhere.
 _markdown = MarkdownIt("commonmark", {"html": False}).enable("table").disable("image")
+
+# IPython shows this instead of a long trace: the message already says what to do.
+AutomatioError._render_traceback_ = lambda self: [f"AutomatioError: {self}"]
 
 _client: Automatio | None = None
 

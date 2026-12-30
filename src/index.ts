@@ -60,7 +60,9 @@ async function run(panel: NotebookPanel, kind: Kind) {
     return;
   }
   const { content, sessionContext } = panel;
-  NotebookActions.insertBelow(content);
+  if (content.activeCell?.model.sharedModel.getSource().trim() !== '') {
+    NotebookActions.insertBelow(content);
+  }
   NotebookActions.changeCellType(content, 'code');
   content.activeCell?.model.sharedModel.setSource(cellSource(value.kind, value.text));
   await NotebookActions.run(content, sessionContext);

@@ -46,6 +46,8 @@ try:
         dialog.get_by_role("button", name="Add and run the cell").click()
         output = page.locator(".jp-OutputArea-output").last
         expect(output).to_contain_text("AutomatioError", timeout=60_000)
+        assert len(output.inner_text().splitlines()) < 4, output.inner_text()
+        assert page.locator(".jp-Notebook .jp-Cell").count() == 1  # the empty cell was used
         page.screenshot(path=shots / "refused.png")
         source = page.evaluate("Array.from(document.querySelectorAll('.jp-Notebook .cm-content')).map(e => e.innerText).join('\\n---\\n')")
         assert "from jupyterlab_automatio import search" in source, source
@@ -54,7 +56,8 @@ try:
         # The same from the command palette.
         page.keyboard.press("Escape")
         page.keyboard.press("Control+Shift+C")
-        page.get_by_placeholder("SEARCH", exact=False).last.fill("Automatio")
+        palette = page.locator("#modal-command-palette, .lm-CommandPalette").last
+        palette.locator("input").fill("Automatio")
         expect(page.get_by_text("Automatio: Read a web page")).to_be_visible(timeout=20_000)
         browser.close()
     print("browser test passed")
