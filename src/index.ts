@@ -59,7 +59,10 @@ async function run(panel: NotebookPanel, kind: Kind) {
   if (!button.accept || !value?.text) {
     return;
   }
-  const { content, sessionContext } = panel;
+  const { content, context, sessionContext } = panel;
+  // The button is there before the notebook's content is, and loading replaces every cell.
+  await context.ready;
+  await sessionContext.ready;
   if (content.activeCell?.model.sharedModel.getSource().trim() !== '') {
     NotebookActions.insertBelow(content);
   }

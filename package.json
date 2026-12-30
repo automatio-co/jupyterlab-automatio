@@ -1,6 +1,6 @@
 {
   "name": "@automatio-ai/jupyterlab-automatio",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "description": "Ask an AI agent, search the web and read pages from a JupyterLab notebook",
   "keywords": [
