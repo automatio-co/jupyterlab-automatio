@@ -1,0 +1,16 @@
+# Run by hand. PyPI trusts this workflow, so there is no token.
+name: Publish
+on: workflow_dispatch
+permissions: { contents: read }
+jobs:
+  test:
+    uses: ./.github/workflows/test.yml
+  publish:
+    needs: test
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions: { id-token: write }
+    steps:
+      - uses: actions/download-artifact@v5
+        with: { name: dist, path: dist }
+      - uses: pypa/gh-action-pypi-publish@release/v1

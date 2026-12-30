@@ -1,0 +1,12 @@
+node_modules
+lib
+*.tsbuildinfo
+jupyterlab_automatio/labextension
+jupyterlab_automatio/_version.py
+__pycache__
+dist
+.venv
+.yarn
+.pytest_cache
+.ipynb_checkpoints
+shots

@@ -1,0 +1,28 @@
+name: test
+on:
+  push: { branches: [main] }
+  pull_request:
+  workflow_call:
+permissions: { contents: read }
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: { python-version: "3.13" }
+      - uses: actions/setup-node@v5
+        with: { node-version: 22 }
+      - run: pip install build "jupyterlab>=4,<5" pandas pytest playwright twine
+      - run: python -m build
+      - run: twine check --strict dist/*
+      - run: pip install dist/*.whl
+      - run: jupyter labextension list 2>&1 | grep -iE "jupyterlab-automatio.*OK"
+      - run: mkdir /tmp/t && cp tests/test_notebook.py /tmp/t && cd /tmp/t && pytest -q
+      - run: playwright install --with-deps chromium
+      - run: cp tests/browser.py /tmp/t && cd /tmp/t && python browser.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: shots, path: /tmp/t/shots }
+      - uses: actions/upload-artifact@v4
+        with: { name: dist, path: dist }

@@ -1,0 +1,63 @@
+{
+  "name": "@automatio-ai/jupyterlab-automatio",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Ask an AI agent, search the web and read pages from a JupyterLab notebook",
+  "keywords": [
+    "jupyter",
+    "jupyterlab",
+    "jupyterlab-extension",
+    "ai-agent",
+    "web-search",
+    "research",
+    "automatio"
+  ],
+  "homepage": "https://github.com/automatio-co/jupyterlab-automatio",
+  "bugs": {
+    "url": "https://github.com/automatio-co/jupyterlab-automatio/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/automatio-co/jupyterlab-automatio.git"
+  },
+  "license": "MIT",
+  "author": {
+    "name": "Automatio",
+    "email": "support@automatio.ai"
+  },
+  "files": [
+    "lib/**/*.js",
+    "style/*.css",
+    "style/index.js"
+  ],
+  "main": "lib/index.js",
+  "types": "lib/index.d.ts",
+  "style": "style/index.css",
+  "styleModule": "style/index.js",
+  "sideEffects": [
+    "style/*.css",
+    "style/index.js"
+  ],
+  "scripts": {
+    "build": "tsc && jupyter-builder build --development True .",
+    "build:prod": "tsc && jupyter-builder build ."
+  },
+  "dependencies": {
+    "@jupyterlab/application": "^4.0.0",
+    "@jupyterlab/apputils": "^4.0.0",
+    "@jupyterlab/notebook": "^4.0.0",
+    "@lumino/widgets": "^2.0.0"
+  },
+  "devDependencies": {
+    "@jupyter/builder": "^1.2.0",
+    "typescript": "~5.5.4",
+    "yjs": "^13.5.0"
+  },
+  "resolutions": {
+    "lib0": "0.2.111"
+  },
+  "jupyterlab": {
+    "extension": true,
+    "outputDir": "jupyterlab_automatio/labextension"
+  }
+}
