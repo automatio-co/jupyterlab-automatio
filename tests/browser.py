@@ -34,6 +34,12 @@ try:
     with sync_playwright() as p:
         browser = p.chromium.launch()
         page = browser.new_page(viewport={"width": 1280, "height": 800})
+        # A slow disk: the button is there before the notebook's content is. The new cell must survive the loading.
+        def slow(route):
+            time.sleep(4)
+            route.continue_()
+
+        page.route("**/api/contents/test.ipynb?**content=1**", slow)
         page.goto(f"http://127.0.0.1:{PORT}/lab/tree/test.ipynb?token={TOKEN}")
         button = page.get_by_role("button", name="Automatio")
         expect(button).to_be_visible(timeout=60_000)
